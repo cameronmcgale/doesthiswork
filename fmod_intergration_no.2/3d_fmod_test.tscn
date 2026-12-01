@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cjrbcex3qqlhi"]
+
+[ext_resource type="Script" uid="uid://mrk26duwcxqt" path="res://character_body_3d.gd" id="1_1vxyb"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tluyj"]
+
+[node name="Node3D" type="Node3D" unique_id=1675956839]
+
+[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=1761438440]
+bank_paths = ["res://FmodBank/Desktop/Master.bank"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1526673265]
+transform = Transform3D(8.68, 0, 0, 0, 0.09, 0, 0, 0, 7.93, 0, 0, 0)
+use_collision = true
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1127606120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1189861, 0)
+script = ExtResource("1_1vxyb")
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=731272518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3195374, 0)
+
+[node name="FmodListener3D" type="FmodListener3D" parent="CharacterBody3D/Camera3D" unique_id=642742722]
+
+[node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="CharacterBody3D" unique_id=1298700172]
+event_name = "event:/Test 2"
+event_guid = "{a489a021-4ded-4bb0-859c-4ca0870b8b84}"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=872226911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4792767, 0)
+shape = SubResource("SphereShape3D_tluyj")
